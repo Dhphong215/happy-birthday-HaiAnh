@@ -12,17 +12,21 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at top,#54233f,#211326 55%,#090811);
+  background:
+    radial-gradient(ellipse at 50% 0%, #64264e 0%, transparent 45%),
+    radial-gradient(ellipse at bottom, #35152f, #100b19 70%);
   color: white;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   text-align: center;
   overflow-x: hidden;
 }
 
-.container {
-  max-width: 650px;
+button { font-family: inherit; }
+
+.page {
+  max-width: 1250px;
   margin: auto;
-  padding: 60px 22px;
+  padding: 45px 25px;
   position: relative;
   z-index: 2;
 }
@@ -31,46 +35,134 @@ body {
   color: #ffc4dd;
   letter-spacing: 5px;
   font-size: 11px;
+  margin-bottom: 12px;
 }
 
 h1 {
   color: #ffd0e4;
-  font-size: clamp(36px,9vw,55px);
-  line-height: 1.3;
-  text-shadow: 0 0 25px #ff70b5;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.2;
+  text-shadow: 0 0 15px #ff70b5, 0 0 35px #ff70b5;
+  margin: 10px 0;
 }
 
 .intro {
   color: #efd8e5;
   line-height: 1.9;
-  margin: 20px 0;
+  margin: 18px 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 35px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* ALBUM */
+.album {
+  padding: 22px 15px;
+  border: 1px solid #ff9acb77;
+  border-radius: 25px;
+  background: #ffffff08;
+  box-shadow: 0 0 30px #ed65a733;
+  position: relative;
+}
+
+.album-title {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 1px solid #ff9acb;
+  border-radius: 30px;
+  color: #ffd0e4;
+  margin-bottom: 25px;
+  font-size: 17px;
+  box-shadow: 0 0 15px #ff70b566;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 13px;
+  padding: 5px;
+}
+
+.photo {
+  background: #fff0f5;
+  padding: 8px 8px 24px;
+  box-shadow: 0 5px 20px #0008;
+  transform: rotate(-3deg);
+  transition: .35s;
+  cursor: pointer;
+  position: relative;
+}
+
+.photo:nth-child(even) {
+  transform: rotate(4deg);
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.06);
+  z-index: 3;
+  box-shadow: 0 0 25px #ff8cbd;
+}
+
+.photo img {
+  width: 100%;
+  height: 145px;
+  display: block;
+  object-fit: cover;
+}
+
+.photo span {
+  display: block;
+  color: #873d65;
+  font-size: 12px;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.album-caption {
+  color: #ffc2dc;
+  margin-top: 22px;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* PHẦN SINH NHẬT */
+.main-content {
+  padding: 10px;
 }
 
 .date {
   color: #ffb5d3;
   letter-spacing: 4px;
-  margin: 25px;
+  margin: 25px 0;
+  font-size: 19px;
 }
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   margin: 30px 0;
 }
 
 .time-box {
   background: #ffffff12;
-  border: 1px solid #f4a9cc66;
-  border-radius: 14px;
-  padding: 14px 9px;
-  min-width: 65px;
+  border: 1px solid #f4a9cc88;
+  border-radius: 15px;
+  padding: 15px 10px;
+  min-width: 72px;
+  box-shadow: 0 0 15px #ff70b522;
 }
 
 .time-box strong {
   display: block;
   color: #ffd0e4;
-  font-size: 25px;
+  font-size: 27px;
+  text-shadow: 0 0 12px #ff70b5;
 }
 
 .time-box span {
@@ -79,10 +171,10 @@ h1 {
 }
 
 .envelope {
-  font-size: 95px;
-  margin: 30px 0;
+  font-size: 100px;
+  margin: 20px 0;
   animation: float 2.5s infinite ease-in-out;
-  filter: drop-shadow(0 0 15px #ff8cbd);
+  filter: drop-shadow(0 0 18px #ff8cbd);
 }
 
 button {
@@ -95,43 +187,57 @@ button {
   cursor: pointer;
   box-shadow: 0 0 20px #ed6eaa66;
   margin: 7px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #ff70b5;
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: default;
 }
 
 .music-btn {
   background: #ffffff15;
-  border: 1px solid #ffc5dc66;
+  border: 1px solid #ffc5dc88;
   box-shadow: none;
 }
 
+/* LÁ THƯ */
 .letter {
   display: none;
-  margin-top: 35px;
-  padding: 27px 22px;
-  background: #ffffff12;
-  border: 1px solid #f3a8cc88;
-  border-radius: 20px;
-  box-shadow: 0 0 30px #e76b9b33;
-  animation: appear 1.3s ease;
+  max-width: 850px;
+  margin: 45px auto 0;
+  padding: 35px 30px;
+  background: linear-gradient(145deg,#f9d5e6,#f4bdd6);
+  color: #572342;
+  border-radius: 8px;
+  box-shadow: 0 0 35px #ff70b577;
+  animation: appear 1.2s ease;
+  position: relative;
 }
 
 .letter h2 {
-  color: #ffc4dd;
+  color: #a52e70;
   margin-bottom: 22px;
 }
 
 .letter p {
   line-height: 2;
-  color: #f4e1eb;
   margin: 17px 0;
 }
 
 .final {
-  color: #ffb5d5 !important;
+  color: #c32675 !important;
+  font-weight: bold;
   font-style: italic;
 }
 
 .signature {
-  color: #ffc2dc;
+  color: #a52e70;
   letter-spacing: 3px;
   margin-top: 25px;
 }
@@ -143,12 +249,62 @@ button {
   letter-spacing: 2px;
 }
 
+/* HIỆU ỨNG RƠI */
 .petal {
   position: fixed;
   top: -35px;
-  z-index: 1;
+  z-index: 5;
   pointer-events: none;
   animation: fall linear forwards;
+}
+
+.sparkle {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  color: #ffc5df;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  pointer-events: none;
+  animation: heartUp linear forwards;
+}
+
+/* PHÓNG TO ẢNH */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #08040deF;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 7px solid white;
+  box-shadow: 0 0 35px #ff70b5;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  box-shadow: none;
 }
 
 @keyframes float {
@@ -167,68 +323,155 @@ button {
   }
 }
 
-@media(max-width:380px) {
-  .countdown { gap: 5px; }
-  .time-box { min-width: 57px; padding: 12px 5px; }
-  .time-box strong { font-size: 21px; }
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+@keyframes heartUp {
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* ĐIỆN THOẠI */
+@media(max-width: 750px) {
+  .page { padding: 35px 15px; }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .album { order: 2; }
+  .main-content { order: 1; }
+
+  .photo img { height: 130px; }
+
+  .letter {
+    padding: 27px 18px;
+    margin-top: 30px;
+  }
+
+  .countdown { gap: 6px; }
+  .time-box {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 5px;
+  }
+
+  .time-box strong { font-size: 22px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="page">
 
-  <div class="subtitle">A LITTLE SURPRISE FOR YOU</div>
+  <div class="subtitle">A LITTLE SURPRISE FOR YOU ♡</div>
 
-  <h1>Happy Birthday<br>Hải Anh ❤️</h1>
+  <h1>Happy Birthday<br>Hải Anh 💗</h1>
 
   <p class="intro">
     Có một ngày rất đặc biệt đang đến gần...<br>
     Và có một điều nhỏ xinh mình muốn dành cho cậu.
   </p>
 
-  <div class="date">29 . 12 . 2026</div>
+  <div class="layout">
 
-  <div class="countdown" id="countdown">
-    <div class="time-box">
-      <strong id="days">00</strong>
-      <span>NGÀY</span>
-    </div>
-    <div class="time-box">
-      <strong id="hours">00</strong>
-      <span>GIỜ</span>
-    </div>
-    <div class="time-box">
-      <strong id="minutes">00</strong>
-      <span>PHÚT</span>
-    </div>
-    <div class="time-box">
-      <strong id="seconds">00</strong>
-      <span>GIÂY</span>
-    </div>
+    <!-- ALBUM ẢNH -->
+    <section class="album">
+      <div class="album-title">♡ Album Ảnh ♡</div>
+
+      <div class="photo-grid">
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="Hoàng hôn">
+          <span>Một chiều bình yên ♡</span>
+        </div>
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Hoa hồng">
+          <span>Những bông hoa xinh 🌷</span>
+        </div>
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Phong cảnh">
+          <span>Những ngày đáng nhớ</span>
+        </div>
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Biển">
+          <span>Bình yên như biển xanh</span>
+        </div>
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600" alt="Bầu trời">
+          <span>Một bầu trời đầy sao ✨</span>
+        </div>
+
+        <div class="photo" onclick="showPhoto(this)">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Khoảnh khắc">
+          <span>Thật nhiều kỷ niệm ♡</span>
+        </div>
+
+      </div>
+
+      <div class="album-caption">
+        Cùng nhau, thật nhiều kỷ niệm nhé... ♡
+      </div>
+    </section>
+
+    <!-- PHẦN SINH NHẬT -->
+    <main class="main-content">
+
+      <div class="date">29 . 12 . 2026</div>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>NGÀY</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>GIỜ</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>PHÚT</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>GIÂY</span>
+        </div>
+      </div>
+
+      <div class="envelope">💌</div>
+
+      <p class="intro">
+        Một món quà nhỏ, dành riêng cho Hải Anh.
+      </p>
+
+      <button type="button" id="openButton">
+        ✨ Mở món quà bí mật
+      </button>
+
+      <br>
+
+      <button type="button" class="music-btn" id="musicButton">
+        ♫ Bật nhạc Lofi
+      </button>
+
+      <audio id="lofi" loop preload="auto">
+        <source src="./lofi.mp3" type="audio/mpeg">
+      </audio>
+
+    </main>
   </div>
 
-  <div class="envelope">💌</div>
-
-  <p class="intro">
-    Một món quà nhỏ, dành riêng cho Hải Anh.
-  </p>
-
-  <button type="button" id="openButton">
-    Mở món quà bí mật ✨
-  </button>
-
-  <br>
-
-  <button type="button" class="music-btn" id="musicButton">
-    ♫ Bật nhạc Lofi
-  </button>
-
-  <audio id="lofi" loop preload="auto">
-    <source src="./lofi.mp3" type="audio/mpeg">
-  </audio>
-
+  <!-- LÁ THƯ -->
   <div class="letter" id="letter">
 
     <h2>Gửi Hải Anh 🌷</h2>
@@ -269,6 +512,12 @@ button {
     MADE WITH ❤️ JUST FOR HẢI ANH
   </div>
 
+</div>
+
+<!-- KHUNG XEM ẢNH LỚN -->
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button class="close-lightbox" onclick="closePhoto()">×</button>
+  <img id="largePhoto" src="" alt="Ảnh phóng to">
 </div>
 
 <script>
@@ -320,7 +569,37 @@ button {
     setTimeout(() => petal.remove(), 12000);
   }
 
-  setInterval(createPetal, 700);
+  setInterval(createPetal, 850);
+
+  // ÁNH SÁNG LẤP LÁNH
+  function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (8 + Math.random() * 13) + "px";
+
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 4500);
+  }
+
+  setInterval(createSparkle, 650);
+
+  // TRÁI TIM BAY LÊN
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = Math.random() > .5 ? "♡" : "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 15) + "px";
+    heart.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 13000);
+  }
+
+  setInterval(createHeart, 1800);
 
   // MỞ PHONG THƯ
   const openButton = document.getElementById("openButton");
@@ -364,6 +643,21 @@ button {
   });
 
 })();
+
+// PHÓNG TO ẢNH ALBUM
+function showPhoto(element) {
+  const image = element.querySelector("img");
+  document.getElementById("largePhoto").src = image.src;
+  document.getElementById("lightbox").classList.add("show");
+}
+
+function closePhoto() {
+  document.getElementById("lightbox").classList.remove("show");
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closePhoto();
+});
 </script>
 
 </body>
