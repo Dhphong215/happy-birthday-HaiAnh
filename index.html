@@ -1,1 +1,389 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hải Anh ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #51243f 0%, #211326 48%, #090811 100%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 65px 22px 55px;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  letter-spacing: 5px;
+  color: #f5b5d1;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(36px, 9vw, 55px);
+  color: #ffd0e4;
+  line-height: 1.3;
+  text-shadow: 0 0 25px #ff6baf;
+}
+
+.intro {
+  margin: 20px 0;
+  color: #e9ccdb;
+  line-height: 1.8;
+}
+
+.date {
+  color: #ffb5d3;
+  letter-spacing: 3px;
+  margin: 18px 0 30px;
+  font-size: 14px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.time-box {
+  background: #ffffff12;
+  border: 1px solid #f4a9cc66;
+  border-radius: 14px;
+  padding: 15px 10px;
+  min-width: 65px;
+  box-shadow: 0 0 15px #ff75ae22;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 26px;
+  color: #ffd0e4;
+}
+
+.time-box span {
+  font-size: 10px;
+  color: #e9b7d0;
+}
+
+.envelope {
+  font-size: 95px;
+  margin: 30px 0 20px;
+  animation: floating 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #ff8cbd);
+}
+
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(45deg,#e84d91,#a74b9d);
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 22px #ed6eaa66;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.music-btn {
+  margin-top: 18px;
+  background: #ffffff15;
+  border: 1px solid #ffc5dc66;
+  box-shadow: none;
+}
+
+.letter {
+  display: none;
+  margin-top: 35px;
+  padding: 28px 23px;
+  border: 1px solid #f3a8cc88;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#ffffff17,#ffffff08);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 35px #e76b9b22;
+  animation: appear 1.5s ease;
+}
+
+.letter h2 {
+  color: #ffc4dd;
+  margin-bottom: 22px;
+  font-size: 27px;
+}
+
+.letter p {
+  line-height: 2;
+  color: #f4e1eb;
+  margin: 15px 0;
+  font-size: 16px;
+}
+
+.final {
+  color: #ffb5d5 !important;
+  font-style: italic;
+  margin-top: 25px !important;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #ffc2dc;
+  letter-spacing: 2px;
+}
+
+.footer {
+  color: #cba8ba;
+  font-size: 12px;
+  margin-top: 45px;
+  letter-spacing: 2px;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 1;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes floating {
+  50% { transform: translateY(-13px) rotate(4deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(700deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:380px) {
+  .countdown { gap: 6px; }
+  .time-box { min-width: 57px; padding: 12px 6px; }
+  .time-box strong { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="subtitle">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>Happy Birthday<br>Hải Anh ❤️</h1>
+
+  <p class="intro">
+    Có một ngày rất đặc biệt đang đến gần...<br>
+    Và có một điều nhỏ xinh mình muốn dành cho cậu.
+  </p>
+
+  <div class="date">29 . 12 . 2026</div>
+
+  <div id="countdown" class="countdown">
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <span>NGÀY</span>
+    </div>
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>GIỜ</span>
+    </div>
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>PHÚT</span>
+    </div>
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>GIÂY</span>
+    </div>
+  </div>
+
+  <div class="envelope">💌</div>
+
+  <p class="intro">
+    Một món quà nhỏ, dành riêng cho Hải Anh.
+  </p>
+
+  <button onclick="openLetter()">
+    Mở món quà bí mật ✨
+  </button>
+
+  <br>
+
+  <button class="music-btn" onclick="toggleMusic()" id="musicButton">
+    ♫ Bật nhạc Lofi
+  </button>
+
+  <audio id="lofi" loop>
+    <source src="lofi.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="letter" id="letter">
+
+    <h2>Gửi Hải Anh 🌷</h2>
+
+    <p>
+      Chúc mừng sinh nhật cô gái đặc biệt này! 🎂
+    </p>
+
+    <p>
+      Chúc Hải Anh tuổi mới luôn xinh đẹp,
+      vui vẻ và gặp thật nhiều điều tốt đẹp.
+      Mong rằng mỗi ngày đều có thật nhiều
+      niềm vui và những điều khiến cậu mỉm cười.
+    </p>
+
+    <p>
+      Mình không biết phải nói những lời
+      hoa mỹ thế nào, chỉ mong rằng hôm nay
+      và cả những ngày sau này, cậu sẽ luôn
+      được yêu thương và trân trọng.
+    </p>
+
+    <p>
+      Có thể mình chưa phải là người đặc biệt
+      trong câu chuyện của cậu, nhưng mình
+      thật lòng mong cậu sẽ có một sinh nhật
+      thật đáng nhớ.
+    </p>
+
+    <p class="final">
+      Mong một ngày nào đó, mình có thể trở thành
+      người khiến cậu mỉm cười mỗi ngày ❤️
+    </p>
+
+    <h2>Happy Birthday, Hải Anh! 💗</h2>
+
+    <div class="signature">
+      WITH LOVE 🌹
+    </div>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH ❤️ JUST FOR HẢI ANH
+  </div>
+
+</div>
+
+<script>
+
+// ĐẾM NGƯỢC SINH NHẬT
+const birthday = new Date("2026-12-29T00:00:00+07:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2 style='color:#ffc4dd'>HAPPY BIRTHDAY! 🎂</h2>";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000*60*60*24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance % (1000*60*60)) / (1000*60));
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance % (1000*60)) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// HOA HỒNG RƠI
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+
+  const flowers = ["🌹","🌸","💗","🌷","❤️"];
+  petal.textContent =
+    flowers[Math.floor(Math.random()*flowers.length)];
+
+  petal.style.left = Math.random()*100 + "vw";
+  petal.style.fontSize = (14 + Math.random()*17) + "px";
+  petal.style.animationDuration = (5 + Math.random()*6) + "s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 12000);
+}
+
+setInterval(createPetal, 550);
+
+
+// MỞ THƯ
+function openLetter() {
+  const letter = document.getElementById("letter");
+
+  letter.style.display = "block";
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  for (let i = 0; i < 30; i++) {
+    setTimeout(createPetal, i * 100);
+  }
+}
+
+
+// NHẠC LOFI
+const audio = document.getElementById("lofi");
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      button.textContent = "♫ Tắt nhạc Lofi";
+    }).catch(() => {
+      button.textContent = "Không tải được nhạc";
+    });
+  } else {
+    audio.pause();
+    button.textContent = "♫ Bật nhạc Lofi";
+  }
+}
+
+</script>
+
+</body>
+</html>
+
