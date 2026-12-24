@@ -242,9 +242,9 @@ button:active {
     ♫ Bật nhạc Lofi
   </button>
 
-  <audio id="lofi" loop>
-    <source src="lofi.mp3" type="audio/mpeg">
-  </audio>
+  <audio id="lofi" loop preload="auto">
+  <source src="./lofi.mp3" type="audio/mpeg">
+</audio>
 
   <div class="letter" id="letter">
 
@@ -367,18 +367,23 @@ function openLetter() {
 // NHẠC LOFI
 const audio = document.getElementById("lofi");
 
-function toggleMusic() {
+async function toggleMusic() {
   const button = document.getElementById("musicButton");
 
   if (audio.paused) {
-    audio.play().then(() => {
+    try {
+      await audio.play();
       button.textContent = "♫ Tắt nhạc Lofi";
-    }).catch(() => {
-      button.textContent = "Không tải được nhạc";
-    });
+    } catch (error) {
+      console.error("Lỗi phát nhạc:", error);
+      button.textContent = "Không phát được nhạc";
+      alert("Không phát được nhạc. Hãy kiểm tra file MP3 và đường dẫn.");
+    }
   } else {
     audio.pause();
     button.textContent = "♫ Bật nhạc Lofi";
+  }
+}
   }
 }
 
